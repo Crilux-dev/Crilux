@@ -1,10 +1,6 @@
-from core.config import load_config
-from core.engine import TradingEngine
+from engine.market.market_data import MarketData
 
-def main() -> None:
-    config = load_config()
-    engine = TradingEngine(config)
-    engine.run_once()
+market = MarketData()
 
-if __name__ == "__main__":
-    main()
+print("Vorhandene Timeframes:")
+print(market.available_timeframes())
