@@ -1,0 +1,7 @@
+{
+  "strategy": "ksk",
+  "symbol": "BTC-USDT",
+  "demo_only": true,
+  "execute_orders": false,
+  "risk_per_trade_pct": 0.25
+}
