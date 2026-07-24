@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+secrets.json
+config.local.json
+.okx/
+.mcp.json
+.mcp.json.bak
+.vscode/
+.idea/
+data/
+logs/
