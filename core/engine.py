@@ -1,7 +1,9 @@
 from __future__ import annotations
+
 from core.config import AppConfig
 from core.okx_cli import OkxCliClient
 from core.registry import get_strategy
+
 
 class TradingEngine:
     def __init__(self, config: AppConfig) -> None:

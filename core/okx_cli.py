@@ -17,9 +17,7 @@ class OkxCliClient:
             if path:
                 return path
 
-        npm_path = os.path.expandvars(
-            r"%APPDATA%\npm\okx.cmd"
-        )
+        npm_path = os.path.expandvars(r"%APPDATA%\npm\okx.cmd")
 
         if os.path.isfile(npm_path):
             return npm_path
@@ -40,9 +38,7 @@ class OkxCliClient:
 
         if result.returncode != 0:
             error_message = result.stderr.strip() or result.stdout.strip()
-            raise RuntimeError(
-                f"OKX-Befehl fehlgeschlagen: {error_message}"
-            )
+            raise RuntimeError(f"OKX-Befehl fehlgeschlagen: {error_message}")
 
         return result.stdout.strip()
 
@@ -51,22 +47,22 @@ class OkxCliClient:
 
     def ticker(self, symbol: str) -> str:
         return self._run(["market", "ticker", symbol])
-        
+
     def candles(
-    self,
-    symbol: str,
-    timeframe: str,
-    limit: int = 100,
-) -> str:
-    return self._run(
-        [
-            "market",
-            "candles",
-            symbol,
-            "--bar",
-            timeframe,
-            "--limit",
-            str(limit),
-            "--json",
-        ]
-    )    
+        self,
+        symbol: str,
+        timeframe: str,
+        limit: int = 100,
+    ) -> str:
+        return self._run(
+            [
+                "market",
+                "candles",
+                symbol,
+                "--bar",
+                timeframe,
+                "--limit",
+                str(limit),
+                "--json",
+            ]
+        )

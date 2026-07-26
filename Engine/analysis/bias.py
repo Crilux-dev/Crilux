@@ -98,9 +98,12 @@ class BiasEngine:
             value = getattr(swing, attribute, None)
 
             if value is not None:
-                normalized = str(
-                    getattr(value, "value", value)
-                ).lower().replace("_", " ").replace("-", " ")
+                normalized = (
+                    str(getattr(value, "value", value))
+                    .lower()
+                    .replace("_", " ")
+                    .replace("-", " ")
+                )
 
                 if "high" in normalized:
                     return "high"
@@ -108,9 +111,7 @@ class BiasEngine:
                 if "low" in normalized:
                     return "low"
 
-        raise ValueError(
-            f"Swing-Typ konnte nicht erkannt werden: {swing!r}"
-        )
+        raise ValueError(f"Swing-Typ konnte nicht erkannt werden: {swing!r}")
 
     @staticmethod
     def _get_price(swing: Any) -> float:
@@ -124,6 +125,4 @@ class BiasEngine:
             if value is not None:
                 return float(value)
 
-        raise ValueError(
-            f"Swing-Preis konnte nicht erkannt werden: {swing!r}"
-        )
+        raise ValueError(f"Swing-Preis konnte nicht erkannt werden: {swing!r}")

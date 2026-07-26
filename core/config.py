@@ -1,7 +1,9 @@
 from __future__ import annotations
+
+import json
 from dataclasses import dataclass
 from pathlib import Path
-import json
+
 
 @dataclass
 class AppConfig:
@@ -10,6 +12,7 @@ class AppConfig:
     demo_only: bool
     execute_orders: bool
     risk_per_trade_pct: float
+
 
 def load_config(path: str = "config.json") -> AppConfig:
     data = json.loads(Path(path).read_text(encoding="utf-8"))

@@ -24,6 +24,10 @@ class Candle:
 
     volume: float
 
+    # OKX liefert mit dem letzten Feld den Abschlussstatus der Kerze.
+    # Der Standardwert hält bestehende manuell erzeugte Candles kompatibel.
+    is_closed: bool = True
+
     @property
     def time(self) -> datetime:
         return datetime.fromtimestamp(self.timestamp / 1000)

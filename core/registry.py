@@ -1,7 +1,9 @@
 from __future__ import annotations
+
 from core.strategy_base import Strategy
-from strategies.ksk import KskStrategy
 from strategies.ict import IctStrategy
+from strategies.ksk import KskStrategy
+
 
 def get_strategy(name: str) -> Strategy:
     strategies = {

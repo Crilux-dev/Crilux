@@ -1,7 +1,17 @@
 __pycache__/
 *.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 .env
 .env.*
+!.env.example
+*.pem
+*.key
+secrets/
 secrets.json
 config.local.json
 .okx/
@@ -9,5 +19,5 @@ config.local.json
 .mcp.json.bak
 .vscode/
 .idea/
-data/
-logs/
+/data/
+/logs/

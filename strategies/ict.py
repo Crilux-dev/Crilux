@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 from core.models import TradeSignal
 from core.strategy_base import Strategy
+
 
 class IctStrategy(Strategy):
     name = "ICT"

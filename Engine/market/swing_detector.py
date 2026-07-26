@@ -3,7 +3,6 @@ from typing import Literal
 
 from engine.market.candle import Candle
 
-
 SwingType = Literal["HIGH", "LOW"]
 
 
@@ -42,17 +41,15 @@ class SwingDetector:
         for index in range(self.left, len(candles) - self.right):
             current = candles[index]
 
-            left_candles = candles[index - self.left:index]
-            right_candles = candles[index + 1:index + 1 + self.right]
+            left_candles = candles[index - self.left : index]
+            right_candles = candles[index + 1 : index + 1 + self.right]
 
             is_swing_high = all(
-                current.high > candle.high
-                for candle in left_candles + right_candles
+                current.high > candle.high for candle in left_candles + right_candles
             )
 
             is_swing_low = all(
-                current.low < candle.low
-                for candle in left_candles + right_candles
+                current.low < candle.low for candle in left_candles + right_candles
             )
 
             if is_swing_high:
